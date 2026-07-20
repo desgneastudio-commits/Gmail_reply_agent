@@ -1,0 +1,311 @@
+{
+  "name": "automation on feedback",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "test form for feedback",
+        "formDescription": "geting feedback for product X from our customers",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Email id",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Age",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Feedback",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "positive"
+                  },
+                  {
+                    "option": "neutral"
+                  },
+                  {
+                    "option": "negative"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -816,
+        -176
+      ],
+      "id": "c0d24300-2251-44a1-8325-0b9010339500",
+      "name": "On form submission",
+      "webhookId": "88c97d70-f7b1-4235-b63c-3f9c51de2192"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1168,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "63d4d916-6188-4e16-b1ac-b83b33832db7",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1itlQIcE-uPZayESQRjv4Q6wtGMz_iIdtnJQah0RXewo",
+          "mode": "list",
+          "cachedResultName": "customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1itlQIcE-uPZayESQRjv4Q6wtGMz_iIdtnJQah0RXewo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1itlQIcE-uPZayESQRjv4Q6wtGMz_iIdtnJQah0RXewo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json['Email id'] }}",
+            "name": "={{ $json.Name }}",
+            "age": "={{ $json.Age }}",
+            "feedback": "={{ $json.Feedback }}",
+            "Give_discount": "={{ $json.Give_discount }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "age",
+              "displayName": "age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "feedback",
+              "displayName": "feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Give_discount",
+              "displayName": "Give_discount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        -192
+      ],
+      "id": "7906e1ff-d2eb-451e-b4d2-db7491d613df",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Xy4NtjnphBOX09So",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3a60acfc-7fdd-4349-b3ea-df1d232591a7",
+              "leftValue": "={{ $json.Feedback }}",
+              "rightValue": "positive",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -608,
+        -176
+      ],
+      "id": "31328de5-13b3-455d-8af4-820a3c29f95b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3b1d623c-7d19-422e-b0a2-b105c2b05184",
+              "name": "Give_discount",
+              "value": "no",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -320,
+        -80
+      ],
+      "id": "326f7e82-3cb9-42ed-9789-eb34419e0005",
+      "name": "Discount_no"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4b7d3844-4402-4a16-b234-48379234501a",
+              "name": "Give_discount",
+              "value": "yes",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -336,
+        -288
+      ],
+      "id": "7bd34be2-44b1-48ac-b5cc-95e280288380",
+      "name": "Discount_yes"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Discount_yes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Discount_no",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discount_yes": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discount_no": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "ad750fc1-e33a-4660-85f0-e5590c3846a2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "282b07474fc0864c3e837760c1e2b49c4886b610775b4c3f8f3dad53c2914bb0"
+  },
+  "nodeGroups": [],
+  "id": "3bOK5jRUGZqSeeDE",
+  "tags": []
+}
